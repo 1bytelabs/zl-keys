@@ -14,6 +14,7 @@ Gratuito e de código aberto, licença MIT.
 - **Enter ou espaço:** com Enter, o texto entra e já é enviado; com espaço, só entra.
 - **Pausar tudo:** pelo botão ou por uma tecla que você escolhe (padrão `Ctrl+Alt+K`).
 - **Importar e exportar** os atalhos.
+- **Aviso de atualização:** ao abrir a janela (dá para desligar) ou pela aba **Sobre**. O botão **Atualizar agora** abre a página da release; nada é baixado sozinho.
 - **Bandeja do Windows:** o X esconde a janela; para encerrar, use **Sair** no ícone da bandeja.
 - **Inicialização com o Windows** (pode ser desligada).
 - **Idiomas:** português, inglês e espanhol.

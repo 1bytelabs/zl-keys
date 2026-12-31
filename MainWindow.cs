@@ -50,6 +50,8 @@ sealed class MainWindow : Form
             core.NewWindowRequested += (_, e) => { e.Handled = true; OpenLink(e.Uri); };
             core.NavigationStarting += (_, e) => { if (!e.Uri.StartsWith("https://zlkeys.app/")) e.Cancel = true; };
             core.WebMessageReceived += OnMessage;
+            // procura atualização a cada abertura da janela (se a chave estiver ligada)
+            core.NavigationCompleted += (_, _) => { if (app.Config.checkUpdates) CheckUpdate(); };
             var c = app.Config;
             var init = JsonSerializer.Serialize(new { c.shortcuts, lang = c.Language, c.autostart, c.checkUpdates, c.pauseLabel, paused = app.Engine.Paused });
             await core.AddScriptToExecuteOnDocumentCreatedAsync($"window.ZL={init};");
@@ -98,8 +100,15 @@ sealed class MainWindow : Form
             case "close": BeginInvoke(Close); break;      // o X leva para a bandeja
             case "open": OpenLink(m.GetProperty("value").GetString()); break;
             case "export": BeginInvoke(Export); break;
+            case "checkNow": CheckUpdate(); break;
             case "import": BeginInvoke(Import); break;
         }
+    }
+
+    async void CheckUpdate()
+    {
+        var (state, version) = await Updater.Check();
+        if (!IsDisposed) Post(new { type = "update", state, version });
     }
 
     void Export()

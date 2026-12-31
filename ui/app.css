@@ -10,3 +10,5 @@ dialog>b{font-size:15px}
 .lic small{color:var(--mut);font-size:11.5px}
 dialog>button{align-self:flex-end;margin-top:4px}
 #dlg[open]{display:block}
+.newver{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none;padding:10px 10px 10px 16px;border-radius:12px;border:1px solid var(--ac);background:#7C5CE033}
+.newver[hidden]{display:none}

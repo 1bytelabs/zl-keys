@@ -2,7 +2,11 @@
 (() => {
   const host = window.chrome.webview, send = (type, more) => host.postMessage({ type, ...more });
   Object.assign(D, {
-    'A busca de atualização entra quando houver uma versão publicada.': ['Update checking will arrive with the first published release.', 'La búsqueda de actualizaciones llegará con la primera versión publicada.'],
+    'Procurando…': ['Checking…', 'Buscando…'],
+    'Versão nova disponível:': ['New version available:', 'Nueva versión disponible:'],
+    'Atualizar agora': ['Update now', 'Actualizar ahora'],
+    'Você está na versão mais recente.': ['You are on the latest version.', 'Tienes la versión más reciente.'],
+    'Não foi possível procurar agora. Verifique a internet e tente de novo.': ['Could not check right now. Check your internet and try again.', 'No se pudo buscar ahora. Revisa internet e inténtalo de nuevo.'],
     'Fechar': ['Close', 'Cerrar'],
     'Aperte o atalho…': ['Press the keys…', 'Pulsa las teclas…'],
     'Use Ctrl ou Alt junto com essa tecla.': ['Combine this key with Ctrl or Alt.', 'Combina esta tecla con Ctrl o Alt.']
@@ -94,7 +98,28 @@
   const upd = document.querySelector('.upsw input');
   upd.checked = ZL.checkUpdates;
   upd.onchange = () => send('checkUpdates', { value: upd.checked });
-  document.querySelector('.up button').onclick = () => message(tr('Atualizações'), [[tr('A busca de atualização entra quando houver uma versão publicada.')]]);
+  // atualização: avisa na aba Sobre e, havendo versão nova, numa faixa sobre os atalhos
+  const upBtn = document.querySelector('.up button'), upText = document.querySelector('.up small');
+  const idle = upText.textContent.trim(), bar = el('div', 'newver'), barText = el('b'), barBtn = el('button', 'p');
+  bar.append(barText, barBtn); bar.hidden = true;
+  $('#atalhos').prepend(bar);
+  let update = { state: 'idle' };
+  const openPage = () => send('open', { value: 'https://github.com/1bytelabs/zl-keys/releases/latest' });
+  barBtn.onclick = openPage;
+  function showUpdate() {
+    const s = update.state, found = tr('Versão nova disponível:') + ' ' + update.version;
+    upText.textContent = s === 'new' ? found : s === 'checking' ? tr('Procurando…') : s === 'current' ? tr('Você está na versão mais recente.')
+      : s === 'error' ? tr('Não foi possível procurar agora. Verifique a internet e tente de novo.') : lang === 'pt' ? idle : D[idle][lang === 'en' ? 0 : 1];
+    upBtn.textContent = tr(s === 'new' ? 'Atualizar agora' : 'Procurar atualização');
+    upBtn.disabled = s === 'checking';
+    bar.hidden = s !== 'new';
+    barText.textContent = found; barBtn.textContent = tr('Atualizar agora');
+  }
+  upBtn.onclick = () => {
+    if (update.state === 'new') return openPage();
+    update = { state: 'checking' }; showUpdate(); send('checkNow');
+  };
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', showUpdate));
   const [site, support, licenses] = document.querySelectorAll('.tile');
   site.onclick = () => send('open', { value: 'https://1bytelabs.com.br' });
   support.onclick = () => send('open', { value: 'https://livepix.gg/1bytelabs' });
@@ -102,6 +127,7 @@
 
   host.addEventListener('message', ({ data: m }) => {
     if (m.type === 'paused') showPaused(m.value);
+    if (m.type === 'update') { update = m; showUpdate(); }
     if (m.type === 'import') {
       for (const n of m.shortcuts) {
         const old = data.find(a => a.k.toLowerCase() === n.k.toLowerCase());
