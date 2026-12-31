@@ -1,14 +1,18 @@
-# ZL Keys
+<div align="center">
 
-![ZL Keys](assets/capa.png)
+<picture><source media="(max-width: 600px)" srcset="assets/readme/banner-m.svg"><img src="assets/readme/banner.svg" width="100%" alt="ZL KEYS — 1Byte Labs" /></picture>
 
 Expansor de texto para Windows: você digita um atalho curto, aperta Enter ou espaço, e ele vira o texto que você cadastrou. Funciona no chat do jogo, no navegador, no bloco de notas e em qualquer outro programa.
 
 Gratuito e de código aberto, licença MIT.
 
-![Lista de atalhos](assets/atalhos.png)
+<a href="https://github.com/1bytelabs/zl-keys/releases/latest"><img src="assets/readme/baixar.svg" width="200" alt="Baixar o instalador" /></a>
+<a href="https://livepix.gg/1bytelabs"><img src="assets/readme/apoiar.svg" width="200" alt="Apoiar o projeto" /></a>
+<a href="https://1bytelabs.com.br"><img src="assets/readme/site.svg" width="200" alt="1bytelabs.com.br" /></a>
 
-## Recursos
+<picture><source media="(max-width: 600px)" srcset="assets/readme/t-recursos-m.svg"><img src="assets/readme/t-recursos.svg" width="100%" alt="Recursos" /></picture>
+
+</div>
 
 - **Atalhos próprios:** crie, edite, apague, ligue e desligue na própria tela. O atalho tem até 10 caracteres; o texto pode ter várias linhas.
 - **Enter ou espaço:** com Enter, o texto entra e já é enviado; com espaço, só entra.
@@ -19,7 +23,21 @@ Gratuito e de código aberto, licença MIT.
 - **Inicialização com o Windows** (pode ser desligada).
 - **Idiomas:** português, inglês e espanhol.
 
-![Configurações](assets/configuracoes.png)
+<div align="center">
+
+<picture><source media="(max-width: 600px)" srcset="assets/readme/t-telas-m.svg"><img src="assets/readme/t-telas.svg" width="100%" alt="Telas" /></picture>
+
+<img src="assets/atalhos.png" width="100%" alt="Lista de atalhos, com o campo de teste" />
+
+<sub>Lista de atalhos, com o campo de teste</sub>
+
+<img src="assets/configuracoes.png" width="100%" alt="Configurações: iniciar com o Windows, tecla de pausa, importar e exportar" />
+
+<sub>Configurações: iniciar com o Windows, tecla de pausa, importar e exportar</sub>
+
+<picture><source media="(max-width: 600px)" srcset="assets/readme/t-mais-m.svg"><img src="assets/readme/t-mais.svg" width="100%" alt="Mais informações" /></picture>
+
+</div>
 
 ## Privacidade e jogos
 
@@ -60,13 +78,13 @@ Use **Configurações > Aplicativos** do Windows, ou o atalho de desinstalação
 Você precisa do [.NET 8 SDK](https://dotnet.microsoft.com/download) e, para gerar o instalador, do [Inno Setup 6](https://jrsoftware.org/isinfo.php).
 
 ```powershell
-dotnet publish ZLKeys.csproj -c Release -r win-x64 --self-contained true -o publish
+dotnet publish src\ZLKeys.csproj -c Release -r win-x64 --self-contained true -o src\publish
 ```
 
 Depois, compile o instalador:
 
 ```powershell
-& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" "installer-src\ZLKeys.iss"
+& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" "src\installer-src\ZLKeys.iss"
 ```
 
 O instalador é gerado em `dist\`.
