@@ -12,18 +12,17 @@ Gratuito e de código aberto, licença MIT.
 
 <picture><source media="(max-width: 600px)" srcset="assets/readme/t-recursos-m.svg"><img src="assets/readme/t-recursos.svg" width="100%" alt="Recursos" /></picture>
 
-</div>
+<p><img src="assets/readme/r1.svg" width="300" alt="Atalhos próprios: crie, edite, apague, ligue e desligue na própria tela. O atalho tem até 10 caracteres; o texto pode ter várias linhas." />
+<img src="assets/readme/r2.svg" width="300" alt="Enter ou espaço: com Enter, o texto entra e já é enviado; com espaço, só entra." /></p>
 
-- **Atalhos próprios:** crie, edite, apague, ligue e desligue na própria tela. O atalho tem até 10 caracteres; o texto pode ter várias linhas.
-- **Enter ou espaço:** com Enter, o texto entra e já é enviado; com espaço, só entra.
-- **Pausar tudo:** pelo botão ou por uma tecla que você escolhe (padrão `Ctrl+Alt+K`).
-- **Importar e exportar** os atalhos.
-- **Aviso de atualização:** ao abrir a janela (dá para desligar) ou pela aba **Sobre**. O botão **Atualizar agora** abre a página da release; nada é baixado sozinho.
-- **Bandeja do Windows:** o X esconde a janela; para encerrar, use **Sair** no ícone da bandeja.
-- **Inicialização com o Windows** (pode ser desligada).
-- **Idiomas:** português, inglês e espanhol.
+<p><img src="assets/readme/r3.svg" width="300" alt="Pausar tudo: pelo botão ou por uma tecla que você escolhe (padrão Ctrl+Alt+K)." />
+<img src="assets/readme/r4.svg" width="300" alt="Importar e exportar os atalhos." /></p>
 
-<div align="center">
+<p><img src="assets/readme/r5.svg" width="300" alt="Aviso de atualização: ao abrir a janela (dá para desligar) ou pela aba Sobre. O botão Atualizar agora abre a página da release; nada é baixado sozinho." />
+<img src="assets/readme/r6.svg" width="300" alt="Bandeja do Windows: o X esconde a janela; para encerrar, use Sair no ícone da bandeja." /></p>
+
+<p><img src="assets/readme/r7.svg" width="300" alt="Inicialização com o Windows (pode ser desligada)." />
+<img src="assets/readme/r8.svg" width="300" alt="Idiomas: português, inglês e espanhol." /></p>
 
 <picture><source media="(max-width: 600px)" srcset="assets/readme/t-telas-m.svg"><img src="assets/readme/t-telas.svg" width="100%" alt="Telas" /></picture>
 
