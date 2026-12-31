@@ -1,0 +1,12 @@
+/* dentro do programa a janela do preview ocupa a janela inteira */
+body{padding:0;display:block;height:100vh;min-height:0;overflow:hidden}
+.win,.win.max{position:static;width:100%;height:100vh;max-width:none;border-radius:8px;box-shadow:none}
+.bar-w{display:none}
+.tb{app-region:drag}
+.wc{app-region:no-drag}
+dialog[open]{display:flex;flex-direction:column;gap:10px}
+dialog>b{font-size:15px}
+.lic{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}
+.lic small{color:var(--mut);font-size:11.5px}
+dialog>button{align-self:flex-end;margin-top:4px}
+#dlg[open]{display:block}
